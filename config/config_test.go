@@ -11,11 +11,11 @@ func TestGetEnv(t *testing.T) {
 		want       string
 	}{
 		// TC-HAPPY-CONFIG-001: env var set returns value
-		{"env set", "TEST_818_SHARED_SET", "hello", "default", "hello"},
+		{"env set", "TEST_XGO_SHARED_SET", "hello", "default", "hello"},
 		// TC-HAPPY-CONFIG-002: env var not set returns default
-		{"env not set", "TEST_818_SHARED_NOTSET_UNIQUE", "", "fallback", "fallback"},
+		{"env not set", "TEST_XGO_SHARED_NOTSET_UNIQUE", "", "fallback", "fallback"},
 		// TC-BOUNDARY-CONFIG-001: env var set to empty returns default
-		{"env empty", "TEST_818_SHARED_EMPTY", "", "default", "default"},
+		{"env empty", "TEST_XGO_SHARED_EMPTY", "", "default", "default"},
 	}
 
 	for _, tt := range tests {
@@ -33,9 +33,9 @@ func TestGetEnv(t *testing.T) {
 
 // TC-HAPPY-CONFIG-003: env var with spaces preserved
 func TestGetEnv_PreservesSpaces(t *testing.T) {
-	t.Setenv("TEST_818_SPACES", "  spaced  ")
+	t.Setenv("TEST_XGO_SPACES", "  spaced  ")
 
-	got := GetEnv("TEST_818_SPACES", "default")
+	got := GetEnv("TEST_XGO_SPACES", "default")
 	if got != "  spaced  " {
 		t.Errorf("GetEnv should preserve spaces, got %q", got)
 	}

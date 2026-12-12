@@ -11,14 +11,14 @@
 //	<provider_name>:<tenant_code>:<external_id>
 //
 // Examples:
-//   - wechat:dnf-cn:oXXXXXXXXXXXXXXXXXXXXXXX
-//   - wechat:dnf-kr:oYYYYYYYYYYYYYYYYYYYYYYY   ← same openid, different tenant
-//   - dingtalk:buycn:user_ZZZZZ
+//   - wechat:app-a:oXXXXXXXXXXXXXXXXXXXXXXX
+//   - wechat:app-b:oYYYYYYYYYYYYYYYYYYYYYYY   ← same openid, different tenant
+//   - dingtalk:acme:user_ZZZZZ
 //
 // Per-tenant namespacing means the same external_id (e.g. the same WeChat
 // openid) maps to distinct credential rows under different tenants. This
-// is intentional: the same physical person may be a player in dnf-cn *and*
-// dnf-kr with independent game accounts; collapsing them would break
+// is intentional: the same physical person may be a user in app-a *and*
+// app-b with independent accounts; collapsing them would break
 // tenant isolation (ADR-001 §5) and expose cross-tenant session derivation.
 package auth
 

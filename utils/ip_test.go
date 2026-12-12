@@ -20,9 +20,9 @@ import (
 //
 // The same fixtures are exported to testdata/ip_vectors.json (via the
 // -update-fixtures flag, declared in fixture_flags_test.go as the
-// canonical home for this package's parity flag) so that the 818-gaming
-// Java side can load and assert against them as a cross-language
-// conformance test. See docs/migration/c4b-wave-1-spec.md §C4b-1.2.
+// canonical home for this package's parity flag) so that Java
+// services can load and assert against them as a cross-language
+// conformance test.
 
 // ---------------------------------------------------------------------
 // Fixture tables — single source of truth for both the Go test runs

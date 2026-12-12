@@ -1,8 +1,8 @@
-// Package utils contains stateless helper utilities shared across the Synapse
-// platform. The backoff helper here is a thin, semantics-preserving wrapper over
-// x-go/job.BackoffPolicy, exposed with the call shape that 818-gaming
-// (templates/game) ExponentialBackoffCalculator.java uses, so cargo / game / future
-// templates can share the same exponential-backoff math.
+// Package utils contains stateless helper utilities shared across Go services.
+// The backoff helper here is a thin, semantics-preserving wrapper over
+// x-go/job.BackoffPolicy, exposed with the call shape used by a Java
+// ExponentialBackoffCalculator reference, so Go and Java services can share
+// the same exponential-backoff math.
 //
 // # Relationship to x-go/job.BackoffPolicy
 //
@@ -49,8 +49,7 @@ import (
 // (mapped to attempt 0) and 1 (also mapped to attempt 0, matching Java).
 var ErrNegativeRetryCount = errors.New("utils: retryCount must be >= 0")
 
-// Default tuning, matching templates/game ExponentialBackoffCalculator.java
-// constants.
+// Default tuning, matching the Java ExponentialBackoffCalculator constants.
 const (
 	// DefaultInitialInterval is the wait before the first retry. Java:
 	// DEFAULT_INITIAL_INTERVAL_MINUTES = 10.
@@ -69,8 +68,8 @@ const (
 	defaultMax = 100 * 365 * 24 * time.Hour
 )
 
-// Calculator wraps a job.BackoffPolicy and exposes the call shape that
-// templates/game's ExponentialBackoffCalculator.java uses. The zero value is
+// Calculator wraps a job.BackoffPolicy and exposes the call shape of the Java
+// ExponentialBackoffCalculator reference. The zero value is
 // not usable; construct via DefaultCalculator or NewCalculator.
 type Calculator struct {
 	policy   job.BackoffPolicy

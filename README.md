@@ -24,7 +24,7 @@ This repository is a reusable library (**`github.com/zanehu-ai/x-go`**); consumi
 
 ## Requirements and installation
 
-[go.mod](go.mod) declares Go **1.25.0**; [CI](.github/workflows/ci.yml) uses Go 1.25. Private consumers need Git access to the module and an appropriate `GOPRIVATE` setting. Add the organization pattern to your existing private-module configuration rather than replacing unrelated entries.
+[go.mod](go.mod) declares Go **1.25.0**; [CI](.github/workflows/ci.yml) uses Go 1.25.
 
 From the consuming Go module, select a reviewed tag or commit:
 

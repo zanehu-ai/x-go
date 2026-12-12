@@ -33,7 +33,7 @@ func TestNew_SetGet(t *testing.T) {
 	defer func() { _ = client.Close() }()
 
 	ctx := client.Context()
-	key := "test_818_shared:hello"
+	key := "test_xgo_shared:hello"
 	defer client.Del(ctx, key)
 
 	if err := client.Set(ctx, key, "world", 0).Err(); err != nil {
@@ -64,7 +64,7 @@ func TestNew_WrongPassword(t *testing.T) {
 	if testing.Short() {
 		t.Skip("requires external service")
 	}
-	_, err := New(config.RedisConfig{Addr: "localhost:6379", Password: "wrong-password-818"})
+	_, err := New(config.RedisConfig{Addr: "localhost:6379", Password: "wrong-password-test"})
 	if err == nil {
 		t.Error("expected error for wrong password")
 	}

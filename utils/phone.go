@@ -1,9 +1,6 @@
-// Package utils — file phone.go ports the Java PhoneUtils helper at
-// templates/game/backend/platform-core/platform-common/src/main/java/
-// net/ys818/platform/common/utils/PhoneUtils.java into Go, preserving
-// validation and masking semantics so Synapse Go code and 818-gaming
-// Java code can validate the same Chinese mobile-number inputs without
-// diverging.
+// Package utils — file phone.go ports a Java PhoneUtils helper into Go,
+// preserving validation and masking semantics so Go and Java services can
+// validate the same Chinese mobile-number inputs without diverging.
 //
 // Behavioural-parity invariants (preserved from the Java original):
 //

@@ -4,16 +4,12 @@
 //   - PlatformToken: for platform_admin operations
 //   - TenantToken:   for tenant-scoped operations; includes actor_principal_id when issued via act-as
 //
-// # Cross-language canonical reference (Phase A W2-A4, 2026-05-08)
+// # Cross-language canonical reference
 //
-// The Java-side canonical implementation is bybys.common.util.JwtUtil
-// (templates/game/backend/src/main/java/com/bybys/common/util/JwtUtil.java).
-// platform-infra/JwtTokenService is excluded by PlatformComponentsConfig.java:23-32
-// and is @Deprecated dead code — do NOT build SDK against it.
+// The Java-side reference implementation is example-service's JwtUtil.
 //
-// Go claims schema intentionally differs from JwtUtil's flat userType enum —
-// see docs/migration/phase-a-platform-gaps/identity.md §6 for the full comparison
-// and the rationale for not aligning downward.
+// Go claims schema intentionally differs from a flat userType enum —
+// claims mapping is handled by the service adaptation layer.
 //
 // JwtUtil-specific behaviors ported to Go:
 //   - IsExpiringSoon: 30-min expiry warning (mirrors JwtUtil.isTokenExpiringSoon)
@@ -45,7 +41,7 @@ const DefaultAudience = "synapse"
 const ExpectedAudience = DefaultAudience
 
 // knownBadSecrets is the exact-match blacklist ported from
-// 818-gaming JwtUtil.isDefaultPlaceholder() (bybys/common/util/JwtUtil.java).
+// example-service JwtUtil.isDefaultPlaceholder().
 // These are known dev/test placeholders that must never reach production.
 // Comparison is case-insensitive exact match (mirrors Java behavior).
 var knownBadSecrets = []string{
@@ -114,7 +110,7 @@ type TenantClaims struct {
 // step-up minted for one action cannot be replayed against another.
 type StepUpClaims struct {
 	PrincipalID uint64 `json:"principal_id"`
-	Scope       string `json:"scope"`      // e.g. "cargo.wallet-adjust"
+	Scope       string `json:"scope"`      // e.g. "wallet.adjust"
 	TokenType   string `json:"token_type"` // "step_up"
 	jwt.RegisteredClaims
 }
@@ -306,8 +302,8 @@ func (s *TokenService) ParseStepUpToken(tokenStr string) (*StepUpClaims, error) 
 }
 
 // IsExpiringSoon reports whether the token represented by the given claims will
-// expire within threshold. It mirrors bybys.common.util.JwtUtil.isTokenExpiringSoon
-// (JwtUtil.java:473-491) which uses a 30-minute threshold; callers should pass
+// expire within threshold. It mirrors example-service JwtUtil.isTokenExpiringSoon
+// which uses a 30-minute threshold; callers should pass
 // 30*time.Minute for full parity, or a service-specific warning threshold.
 //
 // The method accepts any jwt.Claims whose ExpiresAt is populated (i.e.
@@ -356,8 +352,8 @@ func (s *TokenService) IsExpiringSoon(claims jwt.Claims, threshold time.Duration
 // SelfTest performs an end-to-end sign-then-parse round-trip using a sentinel
 // principal to verify that the token service is correctly configured (secret
 // is loaded, algorithm is HS256, system clock is sane). It mirrors the
-// healthStatus round-trip in bybys.common.util.JwtUtil.getHealthStatus
-// (JwtUtil.java:140-168) and is consumed by the /healthz/jwt endpoint.
+// healthStatus round-trip in example-service JwtUtil.getHealthStatus
+// and is consumed by the /healthz/jwt endpoint.
 //
 // Returns nil on success; a non-nil error if signing or parsing fails.
 func (s *TokenService) SelfTest() error {

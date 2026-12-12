@@ -7,7 +7,7 @@ import (
 	"github.com/zanehu-ai/x-go/config"
 )
 
-const testDSN = "root:root@tcp(127.0.0.1:3306)/test_818_shared?parseTime=true&charset=utf8mb4"
+const testDSN = "root:root@tcp(127.0.0.1:3306)/test_xgo_shared?parseTime=true&charset=utf8mb4"
 
 // TC-HAPPY-DB-001: connect to MySQL with valid DSN
 func TestNew_Success(t *testing.T) {

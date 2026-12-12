@@ -69,15 +69,15 @@ func TestProviderAdapterInterface(t *testing.T) {
 		t.Fatalf("Name() = %q, want wechat", mock.Name())
 	}
 
-	openid, tok, err := mock.ExchangeCode(context.Background(), "dnf-cn", "jscode_xyz", "")
+	openid, tok, err := mock.ExchangeCode(context.Background(), "app-a", "jscode_xyz", "")
 	if err != nil {
 		t.Fatalf("ExchangeCode error: %v", err)
 	}
 	if openid != "oTEST" || tok != "sess_key_abc" {
 		t.Fatalf("ExchangeCode = (%q, %q), want (oTEST, sess_key_abc)", openid, tok)
 	}
-	if len(mock.ExchangeCalls) != 1 || mock.ExchangeCalls[0].TenantCode != "dnf-cn" {
-		t.Fatalf("ExchangeCalls = %+v, want one call with tenant dnf-cn", mock.ExchangeCalls)
+	if len(mock.ExchangeCalls) != 1 || mock.ExchangeCalls[0].TenantCode != "app-a" {
+		t.Fatalf("ExchangeCalls = %+v, want one call with tenant app-a", mock.ExchangeCalls)
 	}
 
 	nick, avatar, err := mock.FetchUserInfo(context.Background(), tok)
@@ -97,7 +97,7 @@ func TestProviderAdapterErrorPropagation(t *testing.T) {
 		ExchangeErr: wantErr,
 	}
 
-	_, _, err := mock.ExchangeCode(context.Background(), "dnf-cn", "bad_code", "")
+	_, _, err := mock.ExchangeCode(context.Background(), "app-a", "bad_code", "")
 	if !errors.Is(err, wantErr) {
 		t.Fatalf("ExchangeCode error = %v, want %v", err, wantErr)
 	}

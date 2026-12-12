@@ -14,15 +14,15 @@
   },
   {
     "id": "valid-tenant",
-    "description": "Valid tenant token; tenant_id=10, tenant_code=game-cn, principal_id=5, actor_principal_id=99",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOjEwLCJ0ZW5hbnRfY29kZSI6ImdhbWUtY24iLCJwcmluY2lwYWxfaWQiOjUsInByaW5jaXBhbF90eXBlIjoidGVuYW50X2FkbWluIiwicm9sZV9jb2RlcyI6WyJ0ZW5hbnQuYWRtaW4iXSwidG9rZW5fdmVyc2lvbiI6MiwidG9rZW5fdHlwZSI6InRlbmFudCIsImFjdG9yX3ByaW5jaXBhbF9pZCI6OTksImlzcyI6InN5bmFwc2UtdGVzdCIsImF1ZCI6WyJzeW5hcHNlIl0sImV4cCI6MjA5NDEyMDAwMCwiaWF0IjoxNzc4NzYwMDAwfQ.gD5Y0jF1JJquo3y1PWL9lpRjUwyo3UKAOqR57cp-I7E",
+    "description": "Valid tenant token; tenant_id=10, tenant_code=app-a, principal_id=5, actor_principal_id=99",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOjEwLCJ0ZW5hbnRfY29kZSI6ImFwcC1hIiwicHJpbmNpcGFsX2lkIjo1LCJwcmluY2lwYWxfdHlwZSI6InRlbmFudF9hZG1pbiIsInJvbGVfY29kZXMiOlsidGVuYW50LmFkbWluIl0sInRva2VuX3ZlcnNpb24iOjIsInRva2VuX3R5cGUiOiJ0ZW5hbnQiLCJhY3Rvcl9wcmluY2lwYWxfaWQiOjk5LCJpc3MiOiJzeW5hcHNlLXRlc3QiLCJhdWQiOlsic3luYXBzZSJdLCJleHAiOjIwOTQxMjAwMDAsImlhdCI6MTc3ODc2MDAwMH0.fBYqvtkhMelCLwBD60ZbK86cYuFNYtxQ2uBAASOHaKU",
     "shared_secret": "interop-shared-secret-32chars!!1",
     "expect_valid": true,
     "expect_claims": {
       "actor_principal_id": 99,
       "principal_id": 5,
       "principal_type": "tenant_admin",
-      "tenant_code": "game-cn",
+      "tenant_code": "app-a",
       "tenant_id": 10,
       "token_type": "tenant",
       "token_version": 2
@@ -30,13 +30,13 @@
   },
   {
     "id": "valid-step-up",
-    "description": "Valid step-up token; principal_id=7, scope=cargo.wallet-adjust, max allowed fixture TTL",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwcmluY2lwYWxfaWQiOjcsInNjb3BlIjoiY2FyZ28ud2FsbGV0LWFkanVzdCIsInRva2VuX3R5cGUiOiJzdGVwX3VwIiwiaXNzIjoic3luYXBzZS10ZXN0IiwiYXVkIjpbInN5bmFwc2UiXSwiZXhwIjoxNzc4NzYwMzAwLCJpYXQiOjE3Nzg3NjAwMDB9.NtgjZB19232q5vLhFgOVrbBAAlej-_HKX9TD1HqXF7o",
+    "description": "Valid step-up token; principal_id=7, scope=wallet.adjust, max allowed fixture TTL",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwcmluY2lwYWxfaWQiOjcsInNjb3BlIjoid2FsbGV0LmFkanVzdCIsInRva2VuX3R5cGUiOiJzdGVwX3VwIiwiaXNzIjoic3luYXBzZS10ZXN0IiwiYXVkIjpbInN5bmFwc2UiXSwiZXhwIjoxNzc4NzYwMzAwLCJpYXQiOjE3Nzg3NjAwMDB9.1Cc4k4qyrX1lLfubEdkwRnpf39CPaBJkGAh0Cm9hS4g",
     "shared_secret": "interop-shared-secret-32chars!!1",
     "expect_valid": true,
     "expect_claims": {
       "principal_id": 7,
-      "scope": "cargo.wallet-adjust",
+      "scope": "wallet.adjust",
       "token_type": "step_up"
     }
   },

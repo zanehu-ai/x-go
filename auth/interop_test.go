@@ -83,19 +83,19 @@ func TestInteropWriteVectors(t *testing.T) {
 	// Case 2: valid tenant token
 	{
 		actorID := uint64(99)
-		tok, err := svc.IssueTenantToken(10, "game-cn", 5, "tenant_admin", []string{"tenant.admin"}, 2, &actorID)
+		tok, err := svc.IssueTenantToken(10, "app-a", 5, "tenant_admin", []string{"tenant.admin"}, 2, &actorID)
 		if err != nil {
 			t.Fatalf("case 2 issue: %v", err)
 		}
 		vectors = append(vectors, InteropVector{
 			ID:           "valid-tenant",
-			Description:  "Valid tenant token; tenant_id=10, tenant_code=game-cn, principal_id=5, actor_principal_id=99",
+			Description:  "Valid tenant token; tenant_id=10, tenant_code=app-a, principal_id=5, actor_principal_id=99",
 			Token:        tok,
 			SharedSecret: interopSecret,
 			ExpectValid:  true,
 			ExpectClaims: map[string]any{
 				"tenant_id":          float64(10),
-				"tenant_code":        "game-cn",
+				"tenant_code":        "app-a",
 				"principal_id":       float64(5),
 				"principal_type":     "tenant_admin",
 				"token_type":         "tenant",
@@ -107,19 +107,19 @@ func TestInteropWriteVectors(t *testing.T) {
 
 	// Case 3: step-up token
 	{
-		tok, err := svc.IssueStepUpToken(7, "cargo.wallet-adjust", MaxStepUpTTL)
+		tok, err := svc.IssueStepUpToken(7, "wallet.adjust", MaxStepUpTTL)
 		if err != nil {
 			t.Fatalf("case 3 issue: %v", err)
 		}
 		vectors = append(vectors, InteropVector{
 			ID:           "valid-step-up",
-			Description:  "Valid step-up token; principal_id=7, scope=cargo.wallet-adjust, max allowed fixture TTL",
+			Description:  "Valid step-up token; principal_id=7, scope=wallet.adjust, max allowed fixture TTL",
 			Token:        tok,
 			SharedSecret: interopSecret,
 			ExpectValid:  true,
 			ExpectClaims: map[string]any{
 				"principal_id": float64(7),
-				"scope":        "cargo.wallet-adjust",
+				"scope":        "wallet.adjust",
 				"token_type":   "step_up",
 			},
 		})

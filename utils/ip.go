@@ -1,8 +1,6 @@
 // Package utils hosts small, dependency-free helpers shared across x-go.
 //
-// File ip.go is the Go port of the legacy Java IpUtil at
-// templates/game/backend/platform-core/platform-common/src/main/java/
-// net/ys818/platform/common/utils/IpUtil.java
+// File ip.go is a Go port of a Java IpUtil reference implementation.
 //
 // Behavioural-parity invariants preserved from the Java original:
 //

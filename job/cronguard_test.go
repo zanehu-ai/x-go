@@ -5,7 +5,7 @@ package job
 //
 // The -update-fixtures flag regenerates testdata/cron_guard_vectors.json from
 // the in-test case table; the Java CronGuardConformanceTest loads the same
-// JSON and asserts that net.ys818.platform.common.schedule.CronExpressionGuard
+// JSON and asserts that the Java CronExpressionGuard
 // produces identical accept/reject decisions.
 //
 // Run normally:

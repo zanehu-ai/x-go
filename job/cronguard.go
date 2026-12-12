@@ -34,8 +34,7 @@ package job
 // This file is the Go reference implementation for the shared fixture at
 // x-go/job/testdata/cron_guard_vectors.json; the Java conformance test
 // CronGuardConformanceTest.java loads the same JSON and asserts that
-// net.ys818.platform.common.schedule.CronExpressionGuard produces identical
-// accept/reject decisions.
+// the Java CronExpressionGuard produces identical accept/reject decisions.
 
 import (
 	"errors"

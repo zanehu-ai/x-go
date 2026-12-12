@@ -56,11 +56,11 @@ make coverage      # 生成覆盖率 HTML 报告
 ```
 
 ## 消费方
-- x-core、x-pay、Cargo 等 Go 消费方按各自已验证的版本或源码 pin 接入。
-- 当前 module 为 `github.com/zanehu-ai/x-go`；历史 `github.com/techfitmaster/synapse-go` 和 `github.com/zanehu-ai/synapse-go` 发布内容保持不变。消费者在新模块发布前使用校验过来源与内容的仅名称转换依赖；不升级实现、不修改原始缓存或固定快照。
+- 下游 Go 服务按各自已验证的版本 tag 或源码 commit pin 接入。
+- 当前 module 为 `github.com/zanehu-ai/x-go`；历史已发布快照保持不变，不修改原始缓存或固定快照。
 
 ## 规范
 - 每个包独立、无循环依赖
 - 所有导出函数必须有测试
 - 版本通过 git tag 管理（语义版本）
-- 合并 main 需 Albert 审批
+- 合并 main 需维护者评审通过并满足 CI 门禁
